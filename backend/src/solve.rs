@@ -89,7 +89,7 @@ pub async fn return_list_video() -> Result<impl Reply, warp::Rejection> {
               Video {
                   id: count, name: path.file_name().unwrap().to_str().expect("plop").to_string(),
                   path: path.display().to_string(),
-                  url: path.display().to_string().replace("/opt/vids/videos/", "http://bors.greece.local/videos/vids"),
+                  url: path.display().to_string().replace("/opt/vids/videos/", "http://bors.greece.local/vids/videos/"),
                   archived: is_archived
           });
       }}
