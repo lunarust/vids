@@ -68,7 +68,7 @@ pub async fn remove_video(body: VideoRequest) -> Result<impl Reply, warp::Reject
 
 pub async fn archive_video(body: VideoRequest) -> Result<impl Reply, warp::Rejection> {
     println!("Preparing archiving of file {}", body.name);
-    let archive_path = format!("/opt/vids/backup/{}", body.name);
+    let archive_path = format!("/opt/vids/videos/backup/{}", body.name);
     let _ = fs::rename(body.path, archive_path);
 
     Ok(StatusCode::OK)
@@ -79,17 +79,17 @@ pub async fn return_list_video() -> Result<impl Reply, warp::Rejection> {
   let mut count = 0;
   //let myPath: WalkDir::new("/home/rust/vids/");
   let mut videos: Vec<Video> = vec![];
-  for entry in WalkDir::new(format!("/opt/vids/")).into_iter().filter_map(|e| e.ok()) {
+  for entry in WalkDir::new(format!("/opt/vids/videos/")).into_iter().filter_map(|e| e.ok()) {
       if entry.file_type().is_file() {
           count +=1;
           let mut is_archived = false;
           let path = entry.path();
-          if path.display().to_string().as_str().starts_with("/opt/vids/backup/") { is_archived = true; }
+          if path.display().to_string().as_str().starts_with("/opt/vids/videos/backup/") { is_archived = true; }
           videos.push(
               Video {
                   id: count, name: path.file_name().unwrap().to_str().expect("plop").to_string(),
                   path: path.display().to_string(),
-                  url: path.display().to_string().replace("/opt/vids", "http://bors.greece.local/vids"),
+                  url: path.display().to_string().replace("/opt/vids/videos/", "http://bors.greece.local/videos/vids"),
                   archived: is_archived
           });
       }}

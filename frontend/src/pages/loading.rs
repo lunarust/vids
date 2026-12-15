@@ -25,18 +25,21 @@ fn video_display( ShowListProps { on_click }: &ShowListProps ) -> HtmlResult {
 
     // Initialize local state with the fetched data to allow filtering
     let videos_all = use_state(|| match &*videos_handle {
-        Ok(v) => v.clone(),
+        Ok(v) => {
+            let mut sorted = v.clone();
+            sorted.sort_by(|a, b| a.name.cmp(&b.name));
+            sorted
+        }
         Err(_) => vec![],
     });
-
     // Handle the initial fetch error
     if let Err(e) = &*videos_handle {
         return Ok(html! { <p class="footer">{"Error loading videos: "}{e}</p> });
     }
     let show_archived = use_state(|| false);
 
-
-    let displayed_videos = videos_all.iter().filter(|v| {
+    //let videos_all_sorted = videos_all.sort_by_key(|w| w.name).clone();
+    let mut displayed_videos = videos_all.iter().filter(|v| {
        if *show_archived {
            v.archived // If checkbox checked, only show archived
        } else {

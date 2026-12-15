@@ -1,3 +1,7 @@
+#!/bin/bash
+echo "...Preparing backend"
+cd ../backend
+cargo build --release
 
 
 
