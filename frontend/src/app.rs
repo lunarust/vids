@@ -7,7 +7,8 @@ use yew_router::prelude::*;
 //use crate::pages::home::Home;
 //use crate::pages::videos::Videos;
 use crate::pages::page_not_found::PageNotFound;
-use crate::pages::loading::Loading;
+//use crate::pages::loading::Loading;
+use crate::pages::menu::Menu;
 
 #[derive(Routable, PartialEq, Eq, Clone, Debug)]
 pub enum Route {
@@ -82,7 +83,8 @@ pub fn ServerApp(props: &ServerAppProps) -> Html {
 fn switch(routes: Route) -> Html {
     match routes {
         Route::Home => {
-            html! { <Loading /> }
+            html! { <Menu /> }
+            //html! { <Loading /> }
         }
         Route::NotFound => {
             html! { <PageNotFound /> }

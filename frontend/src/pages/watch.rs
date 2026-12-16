@@ -20,7 +20,6 @@ fn VideoDetails(VideoDetailsProps { video }: &VideoDetailsProps) -> Html {
 
    let arch_vid = video.clone();
 
-
    let vidname = arch_vid.name.clone();
    let vidpath = arch_vid.path.clone();
 
@@ -46,8 +45,8 @@ fn VideoDetails(VideoDetailsProps { video }: &VideoDetailsProps) -> Html {
 
     let value_soundout = handle_file_click.clone();
     let value_extractsound = handle_file_click.clone();
-    let value_delete = handle_file_click.clone();
-    let value_archive = handle_file_click.clone();
+    //let value_delete = handle_file_click.clone();
+    //let value_archive = handle_file_click.clone();
 
     html! {
         <div id="content">
@@ -61,8 +60,8 @@ fn VideoDetails(VideoDetailsProps { video }: &VideoDetailsProps) -> Html {
                  <button onclick={ move |_|{ value_soundout.emit("soundout");}} class="button">{ "Mute it" }</button>
                  <button onclick={ move |_|{ value_extractsound.emit("extractsound");}} class="button">{ "Extract sound" }</button>
                  <br />{ "--" }<br />
-                 <button onclick={ move |_|{ value_archive.emit("archive");}} disabled={arch_vid.archived} class="button">{ "Archive" }</button>
-                 <button onclick={ move |_|{ value_delete.emit("remove");}} class="button">{ "Delete" }</button>
+                 //<button onclick={ move |_|{ value_archive.emit("archive");}} disabled={arch_vid.archived} class="button">{ "Archive" }</button>
+                 //<button onclick={ move |_|{ value_delete.emit("remove");}} class="button">{ "Delete" }</button>
              </span>
         </div>
     }

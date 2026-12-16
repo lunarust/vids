@@ -8,7 +8,17 @@ pub struct Video {
     pub url: String,
     pub archived: bool,
 }
-
+impl Default for Video {
+    fn default() -> Self {
+        Self {
+            id: 0,
+            name: "".to_string(),
+            path: "".to_string(),
+            url: "".to_string(),
+            archived: false,
+        }
+    }
+}
 
 impl Video {
     pub fn of(video: Video) -> Video {
