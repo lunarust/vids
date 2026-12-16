@@ -11,5 +11,5 @@ Cargo.lock
 **/*.rs.bk
 **/.*bkp
 ./trunk
-./.trunk
+**/.trunk/*
 /frontend/src/trash
