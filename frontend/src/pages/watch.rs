@@ -45,8 +45,8 @@ fn VideoDetails(VideoDetailsProps { video }: &VideoDetailsProps) -> Html {
 
     let value_soundout = handle_file_click.clone();
     let value_extractsound = handle_file_click.clone();
-    let value_delete = handle_file_click.clone();
-    let value_archive = handle_file_click.clone();
+    //let value_delete = handle_file_click.clone();
+    //let value_archive = handle_file_click.clone();
 
     html! {
         <div id="content">
