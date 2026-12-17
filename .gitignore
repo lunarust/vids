@@ -13,3 +13,4 @@ Cargo.lock
 ./trunk
 **/.trunk/*
 /frontend/src/trash
+/docker/scripts/.*
