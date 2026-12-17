@@ -1,5 +1,5 @@
 FROM rust:latest AS runtime
 COPY ../target/release/backend ./
-COPY ./scripts /opt/
+COPY ./docker/scripts /opt/
 EXPOSE 9000
 ENTRYPOINT ["./backend", "start"]
