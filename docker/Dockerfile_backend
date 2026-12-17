@@ -1,4 +1,5 @@
 FROM rust:latest AS runtime
+RUN apt-get -y update && apt-get -y upgrade && apt-get install -y ffmpeg
 COPY ../target/release/backend ./
 RUN mkdir /opt/scripts
 COPY ./docker/scripts /opt/scripts/
