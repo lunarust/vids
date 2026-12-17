@@ -1,12 +1,7 @@
 extern crate lazy_static;
-//use common::*;
-//use walkdir::WalkDir;
-//use std::{ffi::OsStr, path::Path};
 use warp::{http::{Method},Filter};
 //use warp::log;
 mod solve;
-mod error;
-
 
 #[tokio::main]
 async fn main() {
@@ -58,7 +53,6 @@ async fn main() {
     .or(archive)
     .or(fetch)
     .or(clean)
-    .recover(error::handle_rejection)
     .with(
         warp::cors()
             .allow_origin("http://localhost")
